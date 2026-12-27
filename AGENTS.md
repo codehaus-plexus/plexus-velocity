@@ -7,6 +7,8 @@ is a thin wrapper whose changes are mostly Velocity upgrades. User docs are in `
 
 ## Build and test
 
+For an engine upgrade, check injection and compare the rendered output of a representative template.
+
 - CI calls the shared `codehaus-plexus/.github` `maven.yml@master` workflow, which runs
   `mvn verify javadoc:javadoc` on JDK 8, 21 and 25 and on Linux, Windows and macOS.
 - Main code must use the Java 8 API (`javaVersion` 8 from the `plexus` parent).
@@ -20,8 +22,7 @@ is a thin wrapper whose changes are mostly Velocity upgrades. User docs are in `
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the same
-pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - A changed default engine property in `DefaultVelocityComponent`, or a change to
   `VelocityComponent` or `VelocityComponentConfigurator`: their Javadoc, the "Typical Configuration"
@@ -29,5 +30,5 @@ pull request. A refactor with no visible effect needs none.
 - `src/site/markdown/index.md` is the only site page, listed as Introduction in `src/site/site.xml`
   together with the Javadoc; add a menu item there when adding a page.
 - The Java requirement, or how to build and release: `README.md`.
-- A new convention, build gate or test fixture: this file.
+- Record new conventions, gates and fixtures here.
 
