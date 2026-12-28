@@ -26,7 +26,6 @@ import org.codehaus.plexus.testing.PlexusTest;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @PlexusTest
 class DefaultVelocityComponentTest {
@@ -35,15 +34,12 @@ class DefaultVelocityComponentTest {
     private VelocityComponent velocity;
 
     @Test
-    void basic() {
+    void appliesComponentConfiguration() {
+        assertEquals("world", velocity.getEngine().getProperty("hello"));
+    }
 
-        // test the properties
-        String value = (String) velocity.getEngine().getProperty("hello");
-
-        assertNotNull(value);
-        assertEquals("world", value);
-
-        // test the rendering
+    @Test
+    void rendersClasspathTemplate() {
         VelocityContext context = new VelocityContext();
 
         context.put("variable", "Value from context");
